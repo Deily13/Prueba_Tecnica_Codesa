@@ -1,0 +1,60 @@
+<section class="lista">
+  <div class="panel">
+    <p class="panel__titulo" *ngIf="titulo">Mostrando: <strong>{{ titulo }}</strong></p>
+
+    <div class="buscador">
+      <label for="filtro">Filtrar por nombre</label>
+      <input
+        id="filtro"
+        #caja
+        type="text"
+        placeholder="Escribe un nombre"
+        autocomplete="off"
+        [value]="filtro"
+        (input)="onFiltroChange(caja.value)"
+      />
+    </div>
+
+    <ul class="nombres" *ngIf="personasFiltradas.length > 0; else sinResultados">
+      <li *ngFor="let persona of personasFiltradas; trackBy: trackByNombre">
+        <button
+          type="button"
+          class="nombre"
+          [class.nombre--activo]="persona === seleccionada"
+          [attr.aria-pressed]="persona === seleccionada"
+          (click)="seleccionar(persona)"
+        >
+          {{ persona.nombre }}
+        </button>
+      </li>
+    </ul>
+    <ng-template #sinResultados>
+      <p class="vacio">No hay nombres que coincidan.</p>
+    </ng-template>
+  </div>
+
+  <div class="lateral">
+    <aside class="ficha" aria-live="polite">
+      <p class="ficha__edad" *ngIf="seleccionada as persona; else sinSeleccion">
+        Edad de {{ persona.nombre }}: <strong>{{ persona.edad }}</strong>
+      </p>
+      <ng-template #sinSeleccion>
+        <p class="ficha__vacia">Selecciona un nombre para ver su edad.</p>
+      </ng-template>
+    </aside>
+
+    <div class="maxima panel">
+      <button
+        type="button"
+        class="boton"
+        [disabled]="personas.length === 0"
+        (click)="consultarEdadMaxima.emit()"
+      >
+        Consultar edad máxima
+      </button>
+      <p class="maxima__resultado" *ngIf="edadMaxima !== null">
+        Edad máxima del listado: <strong>{{ edadMaxima }}</strong>
+      </p>
+    </div>
+  </div>
+</section>

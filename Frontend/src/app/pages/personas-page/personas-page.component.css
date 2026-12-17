@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+.pagina {
+  max-width: 64rem;
+  margin-top: 0px;
+  margin: 0 auto;
+padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+}
+
+.pagina__cabecera h1 {
+margin: 0;
+font-size: clamp(2rem, 6vw, 3.25rem);
+font-weight: 700;
+letter-spacing: -0.02em;
+line-height: 1.05;
+}
+
+.pagina__cabecera p {
+margin: 0.5rem 0 1.5rem;
+max-width: 40ch;
+color: var(--tinta-suave);
+}
+
+.alerta {
+margin: 0 0 1.25rem;
+padding: 0.75rem 1rem;
+border-left: 4px solid #b42318;
+border-radius: 0 0.5rem 0.5rem 0;
+background: #fdecea;
+color: #7a271a;
+}
+
+.acciones {
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin-bottom: 1.5rem;
+}
+
+.boton {
+padding: 0.75rem 1.4rem;
+border: 0;
+border-radius: 0.75rem;
+background: var(--tinta);
+color: #fff;
+font: inherit;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.12s;
+}
+
+.boton:hover {
+background: var(--cobalto);
+}
+
+.boton--secundario {
+padding: calc(0.75rem - 2px) calc(1.4rem - 2px);
+border: 2px solid var(--borde);
+background: var(--superficie);
+color: var(--tinta);
+}
+
+.boton--secundario:hover {
+border-color: var(--cobalto);
+background: var(--superficie);
+}
+
+@media (max-width: 40rem) {
+.boton--principal {
+  flex: 1 1 100%;
+}
+
+.boton--secundario {
+  flex: 1 1 8rem;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.boton {
+  transition: none;
+}
+}

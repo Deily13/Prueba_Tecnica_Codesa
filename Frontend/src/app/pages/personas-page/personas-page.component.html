@@ -1,0 +1,32 @@
+<main class="pagina">
+  <header class="pagina__cabecera">
+    <h1>Personas</h1>
+    <p>Filtra por nombre y elige uno para ver su edad.</p>
+  </header>
+
+  <p class="alerta" *ngIf="error() as mensaje" role="alert">{{ mensaje }}</p>
+
+  <div class="acciones">
+    <button type="button" class="boton boton--principal" (click)="aplicarReglas()">
+      Aplicar reglas
+    </button>
+    <button
+      type="button"
+      class="boton boton--secundario"
+      *ngIf="puedeExcluir()"
+      (click)="excluirInvalidos()"
+    >
+      Excluir inválidos
+    </button>
+    <button type="button" class="boton boton--secundario" (click)="cargarLista()">
+      Restablecer lista
+    </button>
+  </div>
+
+  <app-lista-personas
+    [titulo]="etiquetas[vista()]"
+    [personas]="personas()"
+    [edadMaxima]="edadMaxima()"
+    (consultarEdadMaxima)="consultarEdadMaxima()"
+  />
+</main>

@@ -1,0 +1,194 @@
+:host {
+  display: block;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  background: var(--superficie);
+}
+
+.panel__titulo {
+  margin: 0 0 1.25rem;
+  color: var(--tinta-suave);
+}
+
+.panel__titulo strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* Buscador */
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.buscador label {
+  font-weight: 600;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--borde);
+  border-radius: 0.75rem;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.buscador input:focus-visible {
+  outline: none;
+  border-color: var(--cobalto);
+  box-shadow: 0 0 0 3px rgb(36 89 214 / 0.25);
+}
+
+/* Nombres */
+.nombres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nombre {
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.nombre:hover {
+  border-color: var(--cobalto);
+}
+
+.nombre--activo,
+.nombre--activo:hover {
+  border-color: var(--cobalto);
+  background: var(--cobalto);
+  color: #fff;
+}
+
+.vacio {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+/* Columna de resultados */
+.lateral {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+}
+
+.ficha {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 10rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--tinta);
+  color: #c9d4e2;
+}
+
+.ficha p {
+  margin: 0;
+}
+
+.ficha__edad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ficha__edad strong {
+  color: var(--ambar);
+  font-size: clamp(3.5rem, 12vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.ficha__edad strong::after {
+  content: ' años';
+  color: #c9d4e2;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.maxima {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.boton {
+  width: 100%;
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--tinta);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--cobalto);
+}
+
+.boton:disabled {
+  background: var(--borde);
+  color: var(--tinta-suave);
+  cursor: not-allowed;
+}
+
+.maxima__resultado {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.maxima__resultado strong {
+  margin-left: 0.25rem;
+  color: var(--tinta);
+  font-size: 2rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+/* Tablet y móvil */
+@media (max-width: 52rem) {
+  .lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nombre,
+  .boton {
+    transition: none;
+  }
+}
